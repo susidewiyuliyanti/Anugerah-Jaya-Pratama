@@ -300,7 +300,7 @@ export const ReadyStockPage: React.FC<ReadyStockPageProps> = ({ onBackHome }) =>
                           onClick={() => handleOpenDetail(product)}
                           className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
                         >
-                          Simulasi Order
+                          Order Sekarang
                         </button>
                         <a
                           href={waOrderUrl}

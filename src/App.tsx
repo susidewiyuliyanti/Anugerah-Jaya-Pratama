@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { ReadyStockPreview } from './components/ReadyStockPreview';
+import { ReadyStockPage } from './components/ReadyStockPage';
 import { Services } from './components/Services';
 import { Portfolio } from './components/Portfolio';
 import { PriceList } from './components/PriceList';
@@ -10,30 +13,66 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { BRAND_NAME } from './data';
 
 export default function App() {
+  const [activePage, setActivePage] = useState<'home' | 'ready-stock'>('home');
+
+  const handleNavigatePage = (page: 'home' | 'ready-stock', hash?: string) => {
+    setActivePage(page);
+    if (page === 'ready-stock') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (hash) {
+      setTimeout(() => {
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 50);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-orange-500 selection:text-white">
       {/* Navigation Header */}
-      <Navbar brandName={BRAND_NAME} />
+      <Navbar
+        brandName={BRAND_NAME}
+        activePage={activePage}
+        onNavigatePage={handleNavigatePage}
+      />
 
-      {/* Main Content Sections */}
+      {/* Main Content */}
       <main className="flex-1">
-        {/* Hero Section */}
-        <Hero brandName={BRAND_NAME} />
+        {activePage === 'ready-stock' ? (
+          <ReadyStockPage onBackHome={() => handleNavigatePage('home', '#hero')} />
+        ) : (
+          <>
+            {/* Hero Section */}
+            <Hero brandName={BRAND_NAME} />
 
-        {/* 6 Services Section */}
-        <Services />
+            {/* Ready Stock Highlight Section (NIKE 5.000 Pcs & ADIDAS 5.000 Pcs) */}
+            <ReadyStockPreview onOpenReadyStockPage={() => handleNavigatePage('ready-stock')} />
 
-        {/* 12 Image Portfolio Section */}
-        <Portfolio />
+            {/* 6 Services Section */}
+            <Services />
 
-        {/* Price List Table & Simulator */}
-        <PriceList />
+            {/* 12 Image Portfolio Section */}
+            <Portfolio />
 
-        {/* Why Us (4 Key Points) */}
-        <WhyUs />
+            {/* Price List Table & Simulator */}
+            <PriceList />
 
-        {/* Testimonials (3 Dummy Corporate Logos & Quotes) */}
-        <Testimonials />
+            {/* Why Us (4 Key Points) */}
+            <WhyUs />
+
+            {/* Testimonials */}
+            <Testimonials />
+          </>
+        )}
       </main>
 
       {/* Footer with Workshop Address & Google Maps Embed */}

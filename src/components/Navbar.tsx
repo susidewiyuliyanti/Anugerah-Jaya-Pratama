@@ -4,20 +4,34 @@ import logoImg from '../assets/images/ajp_logo_anugerah_1796447247024.jpg';
 
 interface NavbarProps {
   brandName: string;
+  activePage: 'home' | 'ready-stock';
+  onNavigatePage: (page: 'home' | 'ready-stock', hash?: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ brandName }) => {
+export const Navbar: React.FC<NavbarProps> = ({ brandName, activePage, onNavigatePage }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const navLinks = [
-    { label: 'Beranda', href: '#hero' },
-    { label: 'Layanan', href: '#services' },
-    { label: 'Portofolio', href: '#portfolio' },
-    { label: 'Daftar Harga', href: '#pricing' },
-    { label: 'Keunggulan', href: '#why-us' },
-    { label: 'Testimoni', href: '#testimonials' },
-    { label: 'Lokasi & Workshop', href: '#contact' },
+  const navLinks: Array<{ label: string; href: string; page: 'home' | 'ready-stock' }> = [
+    { label: 'Beranda', href: '#hero', page: 'home' },
+    { label: 'Produk Ready Stock', href: '#ready-stock-page', page: 'ready-stock' },
+    { label: 'Layanan', href: '#services', page: 'home' },
+    { label: 'Portofolio', href: '#portfolio', page: 'home' },
+    { label: 'Daftar Harga', href: '#pricing', page: 'home' },
+    { label: 'Lokasi & Workshop', href: '#contact', page: 'home' },
   ];
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    link: { label: string; href: string; page: 'home' | 'ready-stock' }
+  ) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+    if (link.page === 'ready-stock') {
+      onNavigatePage('ready-stock');
+    } else {
+      onNavigatePage('home', link.href);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
@@ -29,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ brandName }) => {
               Vendor Langsung
             </span>
             <span className="hidden md:inline text-slate-400">|</span>
-            <span>Konveksi Bandung Garment & Makloon Tangan Pertama &bull; Min. Order 50 Pcs</span>
+            <span>Konveksi Bandung Garment &amp; Makloon Tangan Pertama &bull; Min. Order 50 Pcs</span>
           </div>
           <div className="flex items-center gap-4">
             <span className="hidden lg:inline text-slate-300">
@@ -51,10 +65,18 @@ export const Navbar: React.FC<NavbarProps> = ({ brandName }) => {
 
       {/* Main Nav */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-20 gap-4">
           {/* Brand Logo & Name */}
-          <div className="flex items-center gap-3">
-            <a href="#hero" className="flex items-center gap-3 group">
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href="#hero"
+              onClick={(e) => {
+                e.preventDefault();
+                setIsMobileMenuOpen(false);
+                onNavigatePage('home', '#hero');
+              }}
+              className="flex items-center gap-3 group"
+            >
               <img
                 src={logoImg}
                 alt={`Logo ${brandName}`}
@@ -62,36 +84,51 @@ export const Navbar: React.FC<NavbarProps> = ({ brandName }) => {
                 className="w-12 h-12 rounded-xl object-cover shadow-md border border-slate-700 shrink-0 group-hover:scale-105 transition-transform"
               />
               <div className="flex flex-col">
-                <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 group-hover:text-orange-600 transition-colors">
+                <span className="text-lg sm:text-xl font-black tracking-tight text-slate-900 group-hover:text-orange-600 transition-colors">
                   {brandName}
                 </span>
-                <span className="text-xs font-semibold text-slate-500 tracking-wider uppercase">
-                  Konveksi & Makloon Bandung
+                <span className="text-[11px] font-semibold text-slate-500 tracking-wider uppercase">
+                  Konveksi &amp; Makloon Bandung
                 </span>
               </div>
             </a>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-semibold text-slate-700 hover:text-orange-600 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+          <nav className="hidden lg:flex items-center gap-6">
+            {navLinks.map((link) => {
+              const isReadyStockActive = link.page === 'ready-stock' && activePage === 'ready-stock';
+              const isReadyStockLink = link.page === 'ready-stock';
+
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link)}
+                  className={`text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                    isReadyStockActive
+                      ? 'text-orange-600 font-bold'
+                      : isReadyStockLink
+                        ? 'text-emerald-700 hover:text-orange-600 font-bold'
+                        : 'text-slate-700 hover:text-orange-600'
+                  }`}
+                >
+                  {isReadyStockLink && (
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                  )}
+                  <span>{link.label}</span>
+                </a>
+              );
+            })}
           </nav>
 
           {/* CTA Button */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3 shrink-0">
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md hover:shadow-lg transition-all duration-200"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md hover:shadow-lg transition-all duration-200 whitespace-nowrap"
             >
               <i className="fa-brands fa-whatsapp text-lg"></i>
               <span>Chat Whatsapp</span>
@@ -116,16 +153,25 @@ export const Navbar: React.FC<NavbarProps> = ({ brandName }) => {
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-2 shadow-xl">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block px-3 py-2.5 rounded-md text-base font-medium text-slate-700 hover:text-orange-600 hover:bg-slate-50 transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isReadyStockActive = link.page === 'ready-stock' && activePage === 'ready-stock';
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link)}
+                className={`block px-3 py-2.5 rounded-md text-base font-medium transition-colors ${
+                  isReadyStockActive
+                    ? 'bg-orange-50 text-orange-600 font-bold'
+                    : link.page === 'ready-stock'
+                      ? 'text-emerald-700 font-bold hover:bg-emerald-50'
+                      : 'text-slate-700 hover:text-orange-600 hover:bg-slate-50'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
           <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
             <a
               href={WHATSAPP_URL}

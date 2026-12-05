@@ -1,4 +1,8 @@
-import { ServiceItem, PortfolioItem, PriceItem, WhyUsPoint, TestimonialItem } from './types';
+import { ServiceItem, PortfolioItem, PriceItem, WhyUsPoint, TestimonialItem, ReadyStockProduct } from './types';
+import nikeReadyStockImg from './assets/images/ready_stock_nike_tee_1796447714182.jpg';
+import adidasReadyStockImg from './assets/images/ready_stock_adidas_jersey_1796447714533.jpg';
+import hoodieReadyStockImg from './assets/images/ready_stock_hoodie_fleece_1796447714512.jpg';
+import poloReadyStockImg from './assets/images/ready_stock_polo_lacoste_1796447715485.jpg';
 
 export const BRAND_NAME = 'Anugerah Jaya Pratama';
 export const WHATSAPP_INTL = '6287879625033';
@@ -326,3 +330,111 @@ export const TESTIMONIALS: TestimonialItem[] = [
     orderInfo: 'Pemesanan 150 pcs Jaket Bomber Taslan Waterproof',
   },
 ];
+
+export const READY_STOCK_PRODUCTS: ReadyStockProduct[] = [
+  {
+    id: 'rs-nike-drifit',
+    sku: 'AJP-NK-DF01',
+    brand: 'NIKE',
+    name: 'Kaos Sport NIKE Dri-FIT Performance Tee',
+    category: 'kaos',
+    categoryLabel: 'Kaos Sport & Running',
+    stockQty: 5000,
+    stockFormatted: '5.000 Pcs',
+    pricePerPcs: 58000,
+    priceFormatted: 'Rp 58.000',
+    wholesaleNote: 'Grosir 500+ pcs: Rp 52.000 / pcs',
+    minOrder: '50 Pcs',
+    material: 'Polyester Micro-Mesh Dri-FIT (150 GSM) Quick-Dry',
+    colors: ['Jet Black', 'Charcoal Grey', 'Midnight Navy'],
+    sizes: [
+      { size: 'M', qty: 1250 },
+      { size: 'L', qty: 1750 },
+      { size: 'XL', qty: 1250 },
+      { size: 'XXL', qty: 750 },
+    ],
+    imageUrl: nikeReadyStockImg,
+    description:
+      'Stok siap kirim dari gudang Baleendah! Kaos olahraga NIKE Dri-FIT berbahan micro-mesh ringan yang cepat menyerap keringat, cocok untuk event lari, seragam sport komunitas, maupun reseller distro.',
+    isFeatured: true,
+  },
+  {
+    id: 'rs-adidas-climalite',
+    sku: 'AJP-AD-CL02',
+    brand: 'ADIDAS',
+    name: 'Jersey Training ADIDAS Climalite 3-Stripes',
+    category: 'jersey',
+    categoryLabel: 'Jersey & Sportswear',
+    stockQty: 5000,
+    stockFormatted: '5.000 Pcs',
+    pricePerPcs: 62000,
+    priceFormatted: 'Rp 62.000',
+    wholesaleNote: 'Grosir 500+ pcs: Rp 55.000 / pcs',
+    minOrder: '50 Pcs',
+    material: 'Climalite Breathable Knit + Rib Kerah V-Neck',
+    colors: ['Navy / White', 'White / Navy', 'Black / White'],
+    sizes: [
+      { size: 'M', qty: 1250 },
+      { size: 'L', qty: 1750 },
+      { size: 'XL', qty: 1250 },
+      { size: 'XXL', qty: 750 },
+    ],
+    imageUrl: adidasReadyStockImg,
+    description:
+      'Ready stock melimpah 5.000 pcs siap packing hari ini. Jersey training ADIDAS Climalite dengan aksen 3-stripes bahu yang rapi, adem dipakai aktivitas indoor/outdoor, dan siap sablon nama/nomor atau logo tambahan.',
+    isFeatured: true,
+  },
+  {
+    id: 'rs-hoodie-export',
+    sku: 'AJP-HD-FL03',
+    brand: 'EXPORT STOCKLOT',
+    name: 'Hoodie Pullover Heavyweight Cotton Fleece',
+    category: 'hoodie',
+    categoryLabel: 'Jaket & Hoodie',
+    stockQty: 2500,
+    stockFormatted: '2.500 Pcs',
+    pricePerPcs: 115000,
+    priceFormatted: 'Rp 115.000',
+    wholesaleNote: 'Grosir 500+ pcs: Rp 102.000 / pcs',
+    minOrder: '50 Pcs',
+    material: 'Cotton Fleece 330 GSM Standar Ekspor',
+    colors: ['Olive Green', 'Heather Grey', 'Jet Black'],
+    sizes: [
+      { size: 'M', qty: 600 },
+      { size: 'L', qty: 900 },
+      { size: 'XL', qty: 650 },
+      { size: 'XXL', qty: 350 },
+    ],
+    imageUrl: hoodieReadyStockImg,
+    description:
+      'Stocklot hoodie pullover tebal standar ekspor dengan bagian dalam fleece lembut dan jahitan overdeck kuat. Cocok untuk brand clothing yang butuh stok polos siap sablon DTF/plastisol.',
+    isFeatured: false,
+  },
+  {
+    id: 'rs-polo-corporate',
+    sku: 'AJP-PL-LC04',
+    brand: 'AJP CORPORATE',
+    name: 'Kaos Polo Lacoste Pique CVC Ready Stock',
+    category: 'polo',
+    categoryLabel: 'Kaos Polo',
+    stockQty: 3000,
+    stockFormatted: '3.000 Pcs',
+    pricePerPcs: 65000,
+    priceFormatted: 'Rp 65.000',
+    wholesaleNote: 'Grosir 500+ pcs: Rp 58.000 / pcs',
+    minOrder: '50 Pcs',
+    material: 'Lacoste CVC Pique 24s Kerah Solid Anti-Melar',
+    colors: ['Maroon', 'Royal Blue', 'Putih'],
+    sizes: [
+      { size: 'M', qty: 750 },
+      { size: 'L', qty: 1050 },
+      { size: 'XL', qty: 750 },
+      { size: 'XXL', qty: 450 },
+    ],
+    imageUrl: poloReadyStockImg,
+    description:
+      'Kaos polo berkerah ready stock untuk kebutuhan seragam dadakan perusahaan, event seminar, dan tim promosi. Bisa langsung ditambah bordir komputer logo perusahaan dalam 2–3 hari kerja.',
+    isFeatured: false,
+  },
+];
+

@@ -53,3 +53,30 @@ export interface TestimonialItem {
   quote: string;
   orderInfo: string;
 }
+
+export interface SizeStock {
+  size: string;
+  qty: number;
+}
+
+export interface ReadyStockProduct {
+  id: string;
+  sku: string;
+  brand: string;
+  name: string;
+  category: 'kaos' | 'jersey' | 'hoodie' | 'polo';
+  categoryLabel: string;
+  stockQty: number;
+  stockFormatted: string;
+  pricePerPcs: number;
+  priceFormatted: string;
+  wholesaleNote: string;
+  minOrder: string;
+  material: string;
+  colors: string[];
+  sizes: SizeStock[];
+  imageUrl: string;
+  description: string;
+  isFeatured?: boolean;
+}
+

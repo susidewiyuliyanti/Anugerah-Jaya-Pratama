@@ -34,12 +34,8 @@ export const PaymentQRIS: React.FC<PaymentQRISProps> = ({ amount, productName, s
             <div className="mt-1 text-2xl font-black text-orange-700">Rp {formattedAmount}</div>
             <div className="mt-1 text-[11px] text-slate-500">Masukkan nominal ini jika aplikasi meminta jumlah pembayaran.</div>
           </div>
-          <div className="rounded-xl bg-slate-50 p-4 text-xs leading-relaxed text-slate-700">
-            <div className="font-extrabold text-slate-900 mb-1">Perhatian nama merchant</div>
-            Nama merchant yang tampil saat scan adalah <strong>INTEGRITAS360</strong>. Pastikan nama tersebut sesuai sebelum Anda menyelesaikan pembayaran.
-          </div>
           <ol className="list-decimal pl-5 text-xs text-slate-600 space-y-1">
-            <li>Scan QRIS dan periksa nama merchant.</li>
+            <li>Scan QRIS menggunakan aplikasi pembayaran.</li>
             <li>Bayar sesuai nominal pesanan.</li>
             <li>Simpan bukti transaksi.</li>
             <li>Kirim bukti pembayaran melalui WhatsApp untuk konfirmasi pesanan.</li>

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { READY_STOCK_PRODUCTS, WHATSAPP_INTL } from '../data';
 import { ReadyStockProduct } from '../types';
+import { PaymentQRIS } from './PaymentQRIS';
 
 interface ReadyStockPageProps {
   onBackHome: () => void;
@@ -426,6 +427,12 @@ export const ReadyStockPage: React.FC<ReadyStockPageProps> = ({ onBackHome }) =>
                         <span>Chat Whatsapp</span>
                       </a>
                     </div>
+                    <PaymentQRIS
+                      amount={total}
+                      productName={selectedProduct.name}
+                      sku={selectedProduct.sku}
+                      quantity={safeQty}
+                    />
                   </div>
                 );
               })()}

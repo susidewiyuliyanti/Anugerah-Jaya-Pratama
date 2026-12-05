@@ -1,0 +1,6 @@
+{
+  "name": "Konveksi Bandung",
+  "description": "Jasa konveksi makloon Bandung mulai 50 pcs untuk seragam, kaos, topi, dan jaket dengan pengerjaan rapi dan tepat waktu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
